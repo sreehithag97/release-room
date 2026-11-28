@@ -2,7 +2,7 @@
 
 [Open the live simulator](https://sreehithag97.github.io/release-room/)
 
-Release Room is a browser-based release planning and rollback simulator. It models three fictional releases inspired by Sreehitha Gangula's experience with campus SaaS integrations, mortgage platform modernization, and a healthcare feature rollout at Express Global Solutions.
+Release Room is a browser-based release planning and rollback simulator. It models six fictional releases inspired by Sreehitha Gangula's experience, including separate Equifax, Infosys, and Amazon Alexa scenarios.
 
 1. Choose a scenario and inspect a release step.
 2. Verify prerequisites to unlock downstream work.

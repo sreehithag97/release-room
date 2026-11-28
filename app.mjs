@@ -1,5 +1,5 @@
 import { createRelease } from './release.mjs';
-import { scenarios } from './scenarios.mjs';
+import { scenarios } from './scenarios.mjs?v=2';
 
 const $ = id => document.getElementById(id);
 const key = 'release-room-v1';

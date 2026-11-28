@@ -38,6 +38,42 @@ export const scenarios = [
       ['release', 'Enable a staged cohort', 'Release', 'rollout', ['test','flag'], 'Review cohort behavior and verify the kill switch remains available.', 'Turn off the GrowthBook feature flag and review the affected cohort.'],
     ],
   },
+  {
+    id: 'equifax', title: 'Equifax data integration', short: 'Express Global Solutions · Equifax', tools: 'ASP.NET Core · SQL Server · Python',
+    brief: 'Release an API-backed data workflow after validating sample payloads, reporting, and failure handling.',
+    experience: 'Inspired by Sreehitha’s Software Developer role at Express Global Solutions for Equifax, Oct 2022–Aug 2023. Her work included React and Next.js, ASP.NET Core integrations, SQL Server, and Python automation. The release steps are fictional.',
+    steps: [
+      ['contract', 'Define sample payloads', 'Integration', 'planning', [], 'Cover missing fields and invalid values.', 'Restore the previous payload contract.'],
+      ['sql', 'Prepare the SQL reporting view', 'Data', 'build', [], 'Compare sample counts and aggregations.', 'Restore the previous view.'],
+      ['api', 'Wire the ASP.NET Core API', 'Backend', 'build', ['contract'], 'Verify success, error, and authentication responses.', 'Route traffic to the earlier API version.'],
+      ['test', 'Reconcile sample outputs', 'QA', 'verify', ['sql','api'], 'Compare expected and actual results with a Python check.', 'Hold release and investigate the discrepancy.'],
+      ['release', 'Promote the integration', 'Release', 'rollout', ['test'], 'Monitor counts and error responses.', 'Restore the previous artifact.'],
+    ],
+  },
+  {
+    id: 'infosys', title: 'Infosys API upgrade', short: 'Infosys · Northwestern Mutual', tools: 'React · .NET · Azure DevOps',
+    brief: 'Coordinate frontend and API changes for a financial workflow and verify cloud deployment readiness.',
+    experience: 'Inspired by Sreehitha’s Senior Systems Engineer role at Infosys for Northwestern Mutual, Jan–Oct 2022. She worked on React components, backend APIs, SQL Server performance, and production releases. This scenario is fictional.',
+    steps: [
+      ['contract', 'Review workflow compatibility', 'Engineering', 'planning', [], 'Record representative inputs and expected outputs.', 'Restore the prior compatibility baseline.'],
+      ['api', 'Prepare the .NET endpoint', 'Backend', 'build', ['contract'], 'Verify response schema and errors.', 'Restore the previous endpoint.'],
+      ['ui', 'Prepare the React component', 'Frontend', 'build', ['contract'], 'Verify validation and error presentation.', 'Revert the component change.'],
+      ['test', 'Run integration and release checks', 'QA', 'verify', ['api','ui'], 'Exercise the full workflow with synthetic data.', 'Stop deployment and restore the prior configuration.'],
+      ['release', 'Promote the Azure DevOps artifact', 'Release', 'rollout', ['test'], 'Verify deployment health and the key workflow.', 'Redeploy the previous artifact.'],
+    ],
+  },
+  {
+    id: 'amazon', title: 'Amazon Alexa reporting update', short: 'Amazon Alexa', tools: 'Python · Power BI · Data validation',
+    brief: 'Validate changes to an internal reporting workflow before sharing updated quality and service-level metrics.',
+    experience: 'Inspired by Sreehitha’s Alexa Data Associate role at Amazon, Jul 2018–Dec 2019. She validated internal-tool changes and data outputs, automated operational tasks with Python, and used Power BI for reporting. This scenario is fictional.',
+    steps: [
+      ['criteria', 'Agree on quality checks', 'Operations', 'planning', [], 'Document sample rules and expected outputs.', 'Return to the prior validation checklist.'],
+      ['script', 'Prepare the Python validation script', 'Data', 'build', ['criteria'], 'Test duplicate, missing, and invalid rows.', 'Restore the previous validation script.'],
+      ['report', 'Update the Power BI report', 'Reporting', 'build', ['criteria'], 'Check KPI definitions and dashboard filters.', 'Restore the prior report version.'],
+      ['test', 'Reconcile report and source outputs', 'QA', 'verify', ['script','report'], 'Compare sample totals before sharing.', 'Keep the previous report available.'],
+      ['release', 'Share the verified report', 'Operations', 'rollout', ['test'], 'Confirm readers can access the updated report.', 'Replace the published version with the prior verified report.'],
+    ],
+  },
 ].map(scenario => ({
   ...scenario,
   steps: scenario.steps.map(([id, name, owner, phase, needs, check, undo]) => ({ id, name, owner, phase, needs, check, undo })),
